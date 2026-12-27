@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نظام العلاوات والترقيات لقسم مخازن كهرباء الرصافة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Tajawal,Tahoma,sans-serif;background:#eef2f6;color:#14323e;padding:1.5rem}
+.app{max-width:1500px;margin:auto;background:#fff;border-radius:32px;box-shadow:0 25px 50px -12px #0003;padding:1.8rem 2rem}
+h1{font-size:1.9rem;color:#0b3b4a;border-right:6px solid #f9b84a;padding-right:1rem;margin-bottom:1.2rem}
+h2{font-size:1.3rem;color:#1a3f4e;margin:0 0 1rem}h3{font-size:1.05rem;color:#0b3b4a;margin:1.2rem 0 .5rem}p{margin:.7rem 0}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+button,input,select{font:inherit;font-size:.9rem;padding:.5rem .9rem;border:1px solid #d7e1ea;border-radius:14px;background:#fff;color:inherit;max-width:100%}
+button{border-radius:40px;cursor:pointer;font-weight:700;color:#2c5d6b;border-color:#bccfd8;margin-left:4px}button:hover{background:#eaf1f6}
+button.p,nav button.on{background:#1b5e6b;border-color:#1b5e6b;color:#fff}
+[data-a^=del]{color:#b13e3e}:focus-visible{outline:3px solid #f9b84a}input[type=checkbox]{width:auto}
+.card{background:#f9fbfd;border:1px solid #e6edf4;border-radius:24px;padding:1.5rem 1.8rem;box-shadow:0 4px 12px #00141e0a;margin-bottom:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem 1.2rem}
+.grid label{display:grid;gap:.2rem;font-size:.8rem;font-weight:700;color:#2e586a}
+.w{overflow-x:auto;border:1px solid #e6edf4;border-radius:20px;background:#fff}table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{background:#e9f0f6;padding:.8rem .5rem;border-bottom:2px solid #cbd8e4}td{padding:.55rem .5rem;border-bottom:1px solid #eef3f8}th,td{text-align:center;white-space:nowrap}
+.badge{display:inline-block;padding:.15rem .9rem;border-radius:60px;font-weight:700;font-size:.75rem;background:#eef2f5;color:#5a7280}
+.badge.ok{background:#dff0d8;color:#1b6b3b}.badge.no{background:#fce9e9;color:#a13d3d}
+.thanks{background:#f4f8fb;border-radius:18px;border-right:4px solid #f9b84a;padding:1rem 1.5rem;margin-top:1rem}
+.stats{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem}.stats .card{flex:1;margin:0;border-right:4px solid #f9b84a}.stats b{display:block;font-size:1.8rem}
+.ladder{display:flex;align-items:flex-end;gap:4px;margin-top:12px}.ladder span{flex:1;text-align:center;font-size:12px;background:#e9f0f6;border-radius:8px 8px 0 0;padding-top:4px}
+.ladder .done{background:#a9cbd1}.ladder .now{background:#f9b84a;font-weight:700}.pick{max-height:190px;overflow:auto}.pick label{display:block}
+@media(max-width:700px){body{padding:.4rem}.app{padding:1rem;border-radius:18px}.card{padding:1rem}}
+@media print{nav,.np{display:none}body{padding:0;background:#fff}.app{box-shadow:none}}
+body{background:#eef2f6 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20520%20360%22%20width%3D%22520%22%20height%3D%22360%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230b3b4a%22%20stroke-width%3D%223%22%20opacity%3D%22.1%22%3E%3Cpath%20d%3D%22M10%2060L135%2010l125%2050M26%2054v286M244%2054v286M26%20120h218M26%20190h218M26%20260h218M0%20340h520%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2274%22%20width%3D%2256%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M68%2074v14%22/%3E%3Crect%20x%3D%22108%22%20y%3D%2274%22%20width%3D%2244%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M130%2074v14%22/%3E%3Crect%20x%3D%22170%22%20y%3D%2274%22%20width%3D%2262%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M201%2074v14%22/%3E%3Crect%20x%3D%2252%22%20y%3D%22144%22%20width%3D%2270%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M87%20144v14%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22144%22%20width%3D%2250%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M165%20144v14%22/%3E%3Crect%20x%3D%2236%22%20y%3D%22214%22%20width%3D%2248%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M60%20214v14%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22214%22%20width%3D%2258%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M125%20214v14%22/%3E%3Crect%20x%3D%22166%22%20y%3D%22214%22%20width%3D%2266%22%20height%3D%2246%22/%3E%3Cpath%20d%3D%22M199%20214v14%22/%3E%3Cpath%20d%3D%22M340%20340L392%2040l52%20300M354%20260l66-60M430%20260l-66-60M366%20190l44-54M418%20190l-44-54M344%2090h96M356%20126h72%22/%3E%3C/g%3E%3C/svg%3E") repeat;background-attachment:fixed}.app{background:#ffffffe8}.lock{max-width:340px;margin:3rem auto;display:grid;gap:.8rem;text-align:center}@media print{body{background:#fff}}
+tr.s-ok td,.s-ok,button.s-ok:hover{background:#d9f2dd;color:#14602c}
+tr.s-no td,.s-no,button.s-no:hover{background:#fde2e2;color:#9b2c2c}
+tr.s-hold td,.s-hold,button.s-hold:hover{background:#ffe8b8;color:#8a5300}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+tr.s-up td,.s-up,button.s-up:hover{background:#dbeafe;color:#1e4e8c}
+tr.s-na td,.s-na,button.s-na:hover{background:#eee;color:#555}
+header{display:flex;align-items:center;gap:1rem;background:linear-gradient(120deg,#0b3b4a,#1b7280);color:#fff;border-radius:22px;padding:1rem 1.4rem;margin-bottom:1rem;border-bottom:5px solid #f9b84a}
+header h1{color:#fff;border:0;padding:0;margin:0;font-size:1.6rem}header small{color:#d5eaee;font-size:1rem}
+.logo{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#f9b84a;font-size:1.7rem;flex:none}
+nav{background:#f1f6f8;padding:.4rem;border-radius:40px}nav button{border-color:transparent;background:transparent}
+button{transition:background .15s,transform .1s}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:wait}
+input,select{transition:border-color .15s}input:focus,select:focus{border-color:#1b7280}
+.w{max-height:65vh;overflow:auto}th{position:sticky;top:0;color:#0b3b4a}tr:not([class]):hover td,tr[class=""]:hover td{background:#f4f9fb}
+.lock{padding:2.2rem 1.8rem;border-top:6px solid #f9b84a;justify-items:center}.lock form{display:grid;gap:.8rem;width:100%}
+#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0b3b4a;color:#fff;padding:.7rem 1.4rem;border-radius:40px;z-index:9;box-shadow:0 8px 20px #0004;max-width:92vw}#msg:empty{display:none}
+@media(max-width:700px){header h1{font-size:1.15rem}nav{border-radius:18px}}
+@media print{header{background:none;color:#000}header h1,header small{color:#000}.logo,#msg{display:none}.w{max-height:none;overflow:visible}}
+</style></head><body><main class="app"><header><span class="logo">⚡</span><div><h1>نظام العلاوات والترقيات</h1><small>قسم مخازن كهرباء الرصافة</small></div></header><nav id="nav"></nav><div id="msg" role="status"></div><div id="v"></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script><script>
+const G=['عاشرة','تاسعة','ثامنة','سابعة','سادسة','خامسة','رابعة','ثالثة','ثانية','اولى'];
+const SH={
+ 'الموظفين':['رقم الانتساب','الرقم الوظيفي','اسم الموظف','موقع العمل','الدرجة','المرحلة','الشهادة','العنوان الوظيفي','تاريخ اخر علاوة','الراتب الحالي'],
+ 'كتب الشكر':['رقم الانتساب','رقم الكتاب','تاريخ الكتاب','النوع','مستخدم'],
+ 'الشهادات':['الشهادة','أعلى درجة'],
+ 'الرواتب':['الدرجة','راتب المرحلة 1','مقدار العلاوة'],
+ 'السجل':['وقت التثبيت','رقم الانتساب','من','إلى','تاريخ الاستحقاق']};
+
+const norm=v=>String(v||'').trim().replace(/[أإآ]/g,'ا').replace(/\s+/g,' ');
+function addMonths(s,m){
+ const [y,mo,d]=s.split('-').map(Number);
+ const last=new Date(Date.UTC(y,mo+m,0)).getUTCDate();
+ return new Date(Date.UTC(y,mo-1+m,Math.min(d,last))).toISOString().slice(0,10);
+}
+// 3 كتب عادية كحد أعلى في السنة الميلادية، وكتاب رئيس الوزراء (6 أشهر) خارج الحد
+function letterList(all){
+ const count={};
+ return all.slice().sort((a,b)=>String(a.v[2]).localeCompare(String(b.v[2]))).map(l=>{
+  const pm=norm(l.v[3])=='رئيس الوزراء',k=norm(l.v[0])+'|'+String(l.v[2]).slice(0,4);
+  let m=pm?6:1;
+  if(!pm){count[k]=(count[k]||0)+1;if(count[k]>3)m=0;}
+  return {row:l.row,id:norm(l.v[0]),date:String(l.v[2]),m:m,used:!!l.v[4]};
+ });
+}
+function calc(e,letters,cap,pay,today,ok){
+ let g=G.indexOf(norm(e[4])),st=Number(e[5]),base=String(e[8]);
+ if(g<0||!(st>=1)||!/^\d{4}-\d\d-\d\d$/.test(base))return {error:'أكمل الدرجة والمرحلة وتاريخ آخر علاوة'};
+ const max=G.indexOf(norm(cap[norm(e[6])]));
+ const step=()=>{const lim=g<5?4:5;if(g<9&&(max<0||g<max)&&st>=lim){if(st>lim)return false;g++;st=1;return true;}st++;return false;};
+ const open=letters.filter(l=>!l.used&&l.m&&l.date);
+ let hold='',count=0,dueDate='',used=[],next;
+ const notes=max<0?['حدد سقف الشهادة']:[];
+ if(g<9&&(max<0||g<max)&&st>(g<5?4:5))return {error:'المرحلة أعلى من حد الدرجة: حدد سقف الشهادة أو صحح المرحلة'};
+ while(count<60){
+  let d=addMonths(base,12),months=0,take=[];
+  open.forEach(l=>{if(!used.includes(l.row)&&!take.includes(l.row)&&l.date<=d){take.push(l.row);months+=l.m;d=addMonths(base,12-months);}});
+  if(d<base)d=base;
+  if(d>today){next=d;break;}
+  if(g<9&&(max<0||g<max)&&st==(g<5?4:5)&&!ok(G[g])){hold=d;break;}
+  step();count++;base=d;dueDate=d;used=used.concat(take);
+ }
+ const now={g:g,st:st};
+ // تاريخ الترقية القادم: نكمل السلم حتى أول انتقال درجة
+ let p=next||'',promo='';
+ for(let i=0;i<8&&p;i++){if(step()){promo=p;break;}p=addMonths(p,12);}
+ const s=pay[G[now.g]];
+ return {count:count,grade:G[now.g],stage:now.st,dueDate:dueDate,next:next,promo:promo,used:used,
+  hold:hold,promoted:now.g>G.indexOf(norm(e[4])),salary:s&&s[0]!==''&&(now.st==1||s[1]!=='')?Number(s[0])+(now.st-1)*Number(s[1]||0):'',notes:notes};
+}
+
+
+SH['الدورات']=['رقم الانتساب','الدرجة','اسم الدورة','رقم كتاب الاستيفاء','تاريخ الكتاب'];
+SH['التعهدات']=['رقم الانتساب','الدرجة','رقم التعهد','تاريخ التعهد'];
+SH['العقوبات']=['رقم الانتساب','نوع العقوبة','رقم الأمر','تاريخه','أشهر التأخير','محتسبة'];
+const KEY='promo-data',$=i=>document.getElementById(i),E='الموظفين';
+const h=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let DB={},view='home',sel='',edit=-1,q='',flt='';
+function fix(d){for(const n in SH)if(!d[n])d[n]=[];
+ if(!d['الشهادات'].length)d['الشهادات']=['يقرأ ويكتب','ابتدائية','متوسطة','اعدادية','دبلوم','بكالوريوس','ماجستير','دكتوراه'].map(c=>[c,'']);
+ if(!d['الرواتب'].length)d['الرواتب']=G.map(g=>[g,'',['ثامنة','سابعة','سادسة'].includes(g)?8000:'']);
+ d['كتب الشكر'].forEach(l=>{if(l[4]=='نعم')l[4]=l[0];});return d;}
+// الحفظ في Google Sheets
+let PASS='',VER=0,saving=false,dirty=false,FIRST=false;
+const API='https://script.google.com/macros/s/AKfycbxAAFcWDJ2pccVsdoUlu9hQj3IBPP_htOiZ4A61iFkjoXGqtN9btqhrqGOpXJZlLsIF/exec';
+const server=(fn,ok,fail,...args)=>fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args})}).then(r=>r.json())
+ .then(r=>r.error?fail(new Error(r.error)):ok(r.ok),()=>fail(new Error('تعذر الاتصال بقاعدة البيانات')));
+function save(){dirty=true;if(!saving)push();}
+function push(){saving=true;dirty=false;$('msg').textContent='جارٍ الحفظ… لا تغلق الصفحة';
+ server('saveData',v=>{VER=v;saving=false;if(dirty)push();else{$('msg').textContent='تم الحفظ';setTimeout(()=>{if($('msg').textContent=='تم الحفظ')$('msg').textContent='';},2500);}},
+  e=>{saving=false;$('msg').textContent='لم يُحفظ: '+e.message+'. نزّل نسخة احتياطية من الإعدادات ثم أعد تحميل الصفحة';},PASS,DB,VER);}
+window.onbeforeunload=()=>saving||dirty?true:undefined;
+let TODAY='';const today=()=>TODAY;
+const ids=s=>String(s||'').split(',').map(norm).filter(Boolean);
+const mine=id=>DB['كتب الشكر'].map((l,i)=>({row:i,v:[id,l[1],l[2],l[3],ids(l[4]).includes(id)?'نعم':'']})).filter(x=>{const t=DB['كتب الشكر'][x.row][0];return t=='*'||ids(t).includes(id);});
+const byId=(n,id)=>DB[n].filter(r=>norm(r[0])==id);
+function result(e){const cap={},pay={},id=norm(e[0]);
+ DB['الشهادات'].forEach(r=>cap[norm(r[0])]=r[1]);DB['الرواتب'].forEach(r=>pay[norm(r[0])]=[r[1],r[2]]);
+ const P=DB['العقوبات'].map((p,i)=>({row:'p'+i,id:id,date:p[3],m:-Number(p[4]||0),used:!!p[5],own:norm(p[0])==id})).filter(p=>p.own&&!p.used&&p.m).sort((a,b)=>a.m-b.m).slice(0,1);
+ return calc(e,letterList(mine(id)).concat(P),cap,pay,today(),g=>byId('الدورات',id).filter(c=>c[1]==g).length>=2||byId('التعهدات',id).some(p=>p[1]==g));}
+const all=()=>DB[E].map((e,i)=>({e:e,i:i,id:norm(e[0]),r:result(e)}));
+const match=e=>!q||[e[0],e[1],e[2]].some(x=>norm(x).includes(norm(q)));
+const CLS={'مستحق علاوة':'s-ok','مستحق ترقية':'s-up','متوقف بسبب الدورات':'s-hold','غير مستحق':'s-no','بيانات ناقصة':'s-na','مستوفي':'s-ok','غير مستوفي':'s-hold'};
+const table=(head,rows)=>'<div class="w"><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+(rows.length?rows.map(r=>{const k=r.find(c=>CLS.hasOwnProperty(c)||String(c).startsWith('<span class="badge s-'));
+ const cls=k===undefined?'':CLS[k]||String(k).slice(19).split('"')[0];
+ return '<tr class="'+cls+'">'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>';}).join(''):'<tr><td colspan="'+head.length+'">لا توجد بيانات</td></tr>')+'</table></div>';
+const opts=(a,v)=>'<option value=""></option>'+a.map(o=>'<option'+(o==v?' selected':'')+'>'+h(o)+'</option>').join('');
+const inp=(label,id,type,v)=>'<label>'+label+(Array.isArray(type)?'<select id="'+id+'">'+opts(type,v)+'</select>':'<input id="'+id+'" type="'+type+'" value="'+h(v)+'">')+'</label>';
+const who=e=>h(e[2])+' ('+h(e[0])+')';
+const btn=(a,v,t,c)=>'<button data-a="'+a+'" data-v="'+h(v)+'" class="'+(c||'')+'">'+t+'</button>';
+const search=()=>'<p class="np"><input id="q" size="34" placeholder="الاسم أو الرقم الوظيفي أو رقم الانتساب" value="'+h(q)+'"> '+(view=='home'?'':'<select id="flt"><option value="">كل الحالات</option>'+['ترقية','علاوة','ترقية موقوفة على الدورات','غير مستحق','ناقص'].map(o=>'<option'+(o==flt?' selected':'')+'>'+o+'</option>').join('')+'</select>')+'</p><div id="list"></div>';
+const picker=()=>inp('الموظف','emp',DB[E].map(e=>e[0]+' - '+e[2]),(DB[E].filter(e=>norm(e[0])==sel).map(e=>e[0]+' - '+e[2]))[0]);
+const badge=r=>'<span class="badge '+CLS[due(r)]+'">'+due(r)+'</span>';
+const due=r=>r.error?'بيانات ناقصة':r.hold?'متوقف بسبب الدورات':r.promoted?'مستحق ترقية':r.count?'مستحق علاوة':'غير مستحق';
+const PEN={'لفت نظر':3,'إنذار':6,'قطع راتب (5 أيام فأقل)':5,'قطع راتب (أكثر من 5 أيام)':6,'توبيخ':12,'إنقاص راتب':24,'تنزيل درجة':0};
+const emp=id=>byId(E,norm(id))[0]||[],num=v=>v===''?'':Number(v).toLocaleString('en');
+const person=id=>{const e=emp(id);return [e[0]||id,e[1]||'',e[2]||''];},HP=['رقم الانتساب','الرقم الوظيفي','الاسم'];
+const TYPES=['العلاوات','الترقيات','الدورات','العقوبات','الشامل'];
+let rtype='العلاوات',F={g:'',loc:'',st:'',el:'',sel:['مستحق علاوة']};
+const EL={'الدورات':['مستوفي','غير مستوفي'],'العقوبات':['لديه عقوبة','بلا عقوبة']};
+const STATES=['مستحق علاوة','مستحق ترقية','متوقف بسبب الدورات','غير مستحق','بيانات ناقصة'];
+const DEF={'العلاوات':['مستحق علاوة'],'الترقيات':['مستحق ترقية']};
+function report_(){let head,rows=[];const el=F.el,who3=e=>[e[0],e[1],e[2]];
+ const R=all().filter(x=>!F.sel.length||F.sel.includes(due(x.r)));
+ if(rtype=='الدورات'){head=HP.concat('الدرجة','دورات الدرجة','تفاصيل الدورات','التعهد','الاستيفاء','الحالة');
+  R.forEach(({e,id,r})=>{const g=norm(e[4]),c=byId('الدورات',id).filter(x=>x[1]==g),t=byId('التعهدات',id).find(x=>x[1]==g),st=c.length>=2||t?'مستوفي':'غير مستوفي';
+   if(!el||el==st)rows.push(who3(e).concat(e[4],c.length,c.map(x=>x[2]+' ('+x[3]+' / '+x[4]+')').join('، '),t?t[2]+' / '+t[3]:'',st,due(r)));});}
+ else if(rtype=='العقوبات'){head=HP.concat(SH['العقوبات'].slice(1),'الحالة');
+  R.forEach(({e,id,r})=>{const P=byId('العقوبات',id),st=P.length?'لديه عقوبة':'بلا عقوبة';if(el&&el!=st)return;
+   (P.length?P:[[]]).forEach(p=>rows.push(who3(e).concat(p[1]||'لا توجد',p[2]||'',p[3]||'',p[4]||'',p[1]?(p[5]?'نعم':'لا'):'',due(r))));});}
+ else{const full=rtype=='الشامل';head=HP.concat(full?['موقع العمل','العنوان','الشهادة','عدد الدورات','عدد العقوبات']:[],'الحالي','المستحق','الحالة','تاريخ الاستحقاق','العلاوة القادمة','الترقية القادمة','الراتب');
+  rows=R.filter(x=>!full||(!F.g||norm(x.e[4])==F.g)&&(!F.loc||x.e[3]==F.loc)).map(({e,id,r})=>who3(e).concat(full?[e[3],e[7],e[6],byId('الدورات',id).length,byId('العقوبات',id).length]:[],e[4]+' / '+e[5],r.error?'':r.grade+' / '+r.stage,due(r),r.hold||r.dueDate||'',r.next||'',r.promo||'',r.salary===''?'':r.salary??''));}
+ return {head:head,rows:rows.filter(r=>!q||r.slice(0,3).some(x=>norm(x).includes(norm(q))))};}
+function list(){const box=$('list');
+ if(view=='emps')box.innerHTML=table(HP.concat('الدرجة / المرحلة','الحالة',''),all().filter(x=>match(x.e)).map(x=>[h(x.e[0]),h(x.e[1]),h(x.e[2]),h(x.e[4]+' / '+x.e[5]),badge(x.r),btn('edit',x.i,'تعديل')+btn('rep',x.id,'التقرير')+(x.r.count?btn('apply',x.i,'تثبيت','p'):'')+btn('delEmp',x.i,'حذف')]));
+ if(view=='letters')box.innerHTML=table(['رقم الكتاب','التاريخ','النوع','المشمولون',''],DB['كتب الشكر'].map((l,i)=>{const names=l[0]=='*'?'كل الموظفين':ids(l[0]).map(id=>person(id).reverse().join(' ')).join('، ');return {k:norm(names+' '+l[1]),c:[h(l[1]),h(l[2]),h(l[3]),h(l[0]=='*'?names:ids(l[0]).map(id=>person(id)[2]).join('، ')),btn('del','كتب الشكر|'+i,'حذف')]};}).filter(x=>x.k.includes(norm(q))).map(x=>x.c));
+ if(view=='pen')box.innerHTML=table(HP.concat(SH['العقوبات'].slice(1),''),DB['العقوبات'].map((p,i)=>({t:person(p[0]),p:p,i:i})).filter(x=>match(x.t)).map(x=>x.t.concat(x.p.slice(1,5),x.p[5]?'نعم':'لا').map(h).concat(btn('del','العقوبات|'+x.i,'حذف'))));
+ if(view=='reports'){const r=report_(),R=all();
+  const chips='<div class="np"><p>حدد الحالات (يمكن أكثر من واحدة):</p>'+STATES.map(n=>btn('chip',n,(F.sel.includes(n)?'☑ ':'☐ ')+n+': '+R.filter(x=>due(x.r)==n).length,CLS[n])).join('')+btn('chip','','عرض الكل')+'</div>';
+  box.innerHTML=chips+'<p>عدد السجلات: '+r.rows.length+'</p>'+table(r.head,r.rows.map(a=>a.map(h)));}}
+function courses(e){const id=norm(e[0]),C=DB['الدورات'].map((c,i)=>({c:c,i:i})).filter(x=>norm(x.c[0])==id),g=norm(e[4]);
+ const n=C.filter(x=>x.c[1]==g).length,p=byId('التعهدات',id).some(x=>x[1]==g);
+ return '<div class="thanks"><h3>الدورات التدريبية</h3><p>الدرجة '+h(g)+': '+n+' من 3 '+(n>=2||p?'<span class="badge ok">مستوفي للترقية</span>':'<span class="badge no">يلزم دورتان أو تعهد</span>')+'</p><div class="grid">'+inp('الدرجة','cg',G,g)+inp('اسم الدورة','cn','text')+inp('رقم كتاب الاستيفاء / التعهد','cno','text')+inp('تاريخ الكتاب','cd','date')+'</div><p>'+btn('course','','إضافة دورة','p')+btn('pledge','','تسجيل تعهد قانوني')+'</p>'+
+ table(['الدرجة','الدورة','رقم الكتاب','التاريخ',''],C.map(x=>x.c.slice(1).map(h).concat(btn('del','الدورات|'+x.i,'حذف'))).concat(DB['التعهدات'].map((c,i)=>({c:c,i:i})).filter(x=>norm(x.c[0])==id).map(x=>[h(x.c[1]),'تعهد قانوني',h(x.c[2]),h(x.c[3]),btn('del','التعهدات|'+x.i,'حذف')])))+'</div>';}
+function fileReport(){const x=all().find(x=>x.id==sel);if(!x)return '';const e=x.e,r=x.r;
+ return '<p class="np">'+btn('go','emps','رجوع')+btn('print','','طباعة','p')+'</p><div class="card"><h2>'+h(e[2])+'</h2><div class="grid">'+SH[E].map((n,i)=>'<div>'+n+': <b>'+h(e[i])+'</b></div>').join('')+'</div></div><div class="card">'+badge(r)+(r.error?'':'<p>المستحق: '+h(r.grade+' / '+r.stage)+'، العلاوة القادمة: '+(r.next||'—')+'، الترقية القادمة: '+(r.hold||r.promo||'—')+'، الراتب: '+(num(r.salary)||'أكمل السلّم')+'</p>')+'</div>'+
+ [['الدورات',1],['التعهدات',1],['العقوبات',1]].map(([n])=>'<h3>'+n+'</h3>'+table(SH[n].slice(1),byId(n,sel).map(c=>SH[n].slice(1).map((_,k)=>h(c[k+1]))))).join('')+'<h3>كتب الشكر</h3>'+table(['الرقم','التاريخ','النوع','محتسب'],mine(sel).map(l=>l.v.slice(1).map(h)))+'<h3>سجل التثبيت</h3>'+table(['التاريخ','من','إلى','الاستحقاق'],DB['السجل'].filter(l=>norm(l[1])==sel).map(l=>[l[0],l[2],l[3],l[4]].map(h)));}
+const views={reports:'📊 التقارير',emps:'👥 بيانات الموظفين',letters:'✉️ كتب الشكر',pen:'⚠️ العقوبات',set:'⚙️ الإعدادات'};
+const find=()=>'<p class="np"><input id="q" size="36" placeholder="بحث: الاسم أو الرقم الوظيفي أو الانتساب" value="'+h(q)+'"></p><div id="list"></div>';
+const picks=()=>'<input id="pq" placeholder="ابحث عن موظف لاختياره"><div class="pick">'+DB[E].map(e=>'<label data-k="'+h(norm(e[0]+' '+e[1]+' '+e[2]))+'"><input type="checkbox" class="pe" value="'+h(norm(e[0]))+'"> '+who(e)+'</label>').join('')+'</div>';
+function draw(){$('nav').innerHTML=Object.entries(views).map(([k,t])=>btn('go',k,t,k==view?'on':'')).join('')+btn('lock','','🔒 قفل');let s='';
+ if(view=='emps'){const e=DB[E][edit]||[];s='<div class="card"><h2>'+(edit<0?'إضافة موظف':'تعديل بيانات موظف')+'</h2><div class="grid">'+SH[E].map((n,i)=>inp(n,'f'+i,i==4?G:i==6?DB['الشهادات'].map(c=>c[0]):i==8?'date':i==5||i==9?'number':'text',e[i])).join('')+'</div><p>'+btn('saveEmp','','حفظ','p')+btn('go','emps','موظف جديد')+'</p>'+(edit<0?'<p>احفظ الموظف لتظهر خانة الدورات.</p>':courses(e))+'</div>'+find();}
+ if(view=='letters')s='<div class="card"><h2>إدخال كتاب شكر</h2><div class="grid">'+inp('رقم الكتاب','ln','text')+inp('تاريخ الكتاب','ld','date')+inp('النوع','lt',['عادي','رئيس الوزراء'],'عادي')+'</div><p><label><input type="checkbox" id="every"> كتاب عام لكل الموظفين</label></p>'+picks()+'<p>'+btn('letter','','إضافة الكتاب','p')+'</p></div>'+find();
+ if(view=='pen')s='<div class="card"><h2>إدخال عقوبة</h2><div class="grid">'+picker()+inp('نوع العقوبة','pt',Object.keys(PEN))+inp('رقم الأمر','pn','text')+inp('تاريخه','pd','date')+inp('أشهر التأخير','pm','number')+'</div><p>'+btn('penalty','','إضافة العقوبة','p')+'</p></div>'+find();
+ if(view=='reports'){const locs=[...new Set(DB[E].map(e=>e[3]).filter(Boolean))];s='<p class="np">'+['العلاوات','الترقيات','الدورات','العقوبات','الشامل'].map(n=>btn('rt',n,'تقرير '+n,n==rtype?'p':'')).join('')+'</p><div class="thanks np"><h3>تصدير Excel</h3>'+TYPES.map(n=>btn('xlsx',n,'⬇ '+n,'p')).join('')+btn('xlsx','*','⬇ كل التقارير في ملف واحد')+'</div>'+(rtype=='الشامل'?'<div class="card grid np">'+[['الدرجة','g',G],['موقع العمل','loc',locs]].map(f=>inp(f[0],'F_'+f[1],f[2],F[f[1]])).join('')+'</div>':EL[rtype]?'<div class="card grid np">'+inp('عرض: (الفارغ = الكل)','F_el',EL[rtype],F.el)+'</div>':'')+find();}
+ if(view=='rep')s=fileReport();
+ if(view=='set')s='<div class="card"><h3>تغيير رمز المرور</h3><input id="np1" type="password" placeholder="رمز جديد"> '+btn('newpass','','حفظ الرمز')+'</div><div class="card">استيراد الموظفين (CSV) <input type="file" id="csv" accept=".csv"><p>'+btn('backup','','تنزيل نسخة احتياطية','p')+' استرجاع <input type="file" id="rs" accept=".json"></p></div>'+['الشهادات','الرواتب'].map(n=>'<h3>'+n+'</h3>'+table(SH[n],DB[n].map((r,i)=>SH[n].map((_,c)=>n=='الشهادات'&&c?'<select data-s="'+n+'|'+i+'|'+c+'">'+opts(G,r[c])+'</select>':'<input data-s="'+n+'|'+i+'|'+c+'" value="'+h(r[c])+'">')))).join('');
+ $('v').innerHTML=s;if($('list'))list();}
+function parse(t){const out=[[]];let s='',quoted=false;t=t.replace(/^\ufeff/,'').replace(/\r/g,'');
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(quoted){if(c=='"'){if(t[i+1]=='"'){s+=c;i++;}else quoted=false;}else s+=c;}
+  else if(c=='"')quoted=true;else if(c==','){out.at(-1).push(s);s='';}else if(c=='\n'){out.at(-1).push(s);s='';out.push([]);}else s+=c;}
+ out.at(-1).push(s);return out.filter(r=>r.length>1);}
+
+const val=i=>$(i).value.trim(),say=t=>$('msg').textContent=t;
+function gate(){q='';PASS='';DB=fix({});$('nav').innerHTML='';$('v').innerHTML='<div class="card lock">جارٍ الاتصال…</div>';
+ server('hasPass',has=>{FIRST=!has;$('v').innerHTML='<div class="card lock"><div class="logo">⚡</div><h2>'+(FIRST?'أنشئ رمز المرور':'تسجيل الدخول')+'</h2><form><input id="pw" type="password" placeholder="رمز المرور" autocomplete="current-password" required>'+(FIRST?'<input id="pw2" type="password" placeholder="أعد كتابة الرمز" required>':'')+'<button type="submit" class="p">دخول</button></form></div>';$('pw').focus();},e=>say(e.message));}
+document.onsubmit=ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),p=$('pw').value;say('');
+ if(b.disabled)return;if(FIRST&&p!=$('pw2').value)return say('الرمزان غير متطابقين');b.disabled=true;b.textContent='جارٍ الدخول…';
+ server('login',r=>{PASS=p;VER=r.version;TODAY=r.today;DB=fix(r.data);view='reports';say('');draw();touch();},e=>{b.disabled=false;b.textContent='دخول';say(e.message);$('pw').select();},p);};
+// Enter داخل أي نموذج إدخال ينفذ زره الرئيسي
+document.onkeydown=ev=>{if(ev.key!='Enter'||ev.target.tagName!='INPUT'||['pw','pw2','q','pq'].includes(ev.target.id))return;
+ const b=ev.target.closest('.thanks,.card')?.querySelector('button.p');if(b){ev.preventDefault();b.click();}};
+// قفل تلقائي بعد 15 دقيقة بدون استخدام
+let idle;function touch(){clearTimeout(idle);idle=setTimeout(()=>{if(!PASS)return;if(saving||dirty)return touch();say('قُفل النظام لعدم الاستخدام');gate();},9e5);}
+['click','keydown','input'].forEach(t=>document.addEventListener(t,()=>{if(PASS)touch();}));
+document.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,v=b.dataset.v;say('');
+ if(a=='lock'){if(saving||dirty)return say('انتظر حتى يكتمل الحفظ');return gate();}
+ if(a=='newpass'){const p=$('np1').value;return server('changePass',()=>{PASS=p;say('تم تغيير الرمز');},e=>say(e.message),PASS,p);}
+ if(a=='go'){view=v;edit=-1;sel='';q='';}
+ else if(a=='rep'){view='rep';sel=v;}
+ else if(a=='chip'){F.sel=!v?[]:F.sel.includes(v)?F.sel.filter(x=>x!=v):F.sel.concat(v);return list();}
+ else if(a=='rt'){rtype=v;F.el='';F.sel=DEF[v]||[];}
+ else if(a=='print')return print();
+ else if(a=='edit'){view='emps';edit=+v;}
+ else if(a=='xlsx'){if(typeof XLSX=='undefined')return say('التصدير يحتاج اتصالاً بالإنترنت');
+  const wb=XLSX.utils.book_new(),shown=rtype;
+  const keep=F.el,sel0=F.sel;(v=='*'?TYPES:[v]).forEach(n=>{rtype=n;F.el=n==shown?keep:'';F.sel=n==shown?sel0:DEF[n]||[];const r=report_(),ws=XLSX.utils.aoa_to_sheet([r.head,...r.rows]);ws['!cols']=r.head.map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,ws,n);});
+  rtype=shown;F.el=keep;F.sel=sel0;wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'تقرير_'+(v=='*'?'كل_التقارير':v)+'_'+today()+'.xlsx');return;}
+ else if(a=='backup'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(DB)]));l.download='backup-'+today()+'.json';l.click();return;}
+ else if((a=='del'||a=='delEmp'||a=='apply')&&!b.dataset.ok){b.dataset.ok=1;b.textContent='تأكيد؟';return;}
+ else if(a=='del'){const [n,i]=v.split('|');DB[n].splice(+i,1);}
+ else if(a=='delEmp'){const id=norm(DB[E][+v][0]),drop=x=>ids(x).filter(y=>y!=id).join();
+  ['الدورات','التعهدات','العقوبات'].forEach(n=>DB[n]=DB[n].filter(r=>norm(r[0])!=id));
+  DB['كتب الشكر'].forEach(l=>{if(l[0]!='*')l[0]=drop(l[0]);l[4]=drop(l[4]);});DB['كتب الشكر']=DB['كتب الشكر'].filter(l=>l[0]);DB[E].splice(+v,1);edit=-1;}
+ else if(a=='apply'){const e=DB[E][+v],r=result(e),id=norm(e[0]),from=e[4]+' / '+e[5];
+  e[4]=r.grade;e[5]=r.stage;e[8]=r.dueDate;if(r.salary!=='')e[9]=r.salary;
+  r.used.forEach(n=>{if(String(n)[0]=='p')byId('العقوبات',id).forEach(p=>{if(p[3]<=r.dueDate)p[5]='نعم';});else{const l=DB['كتب الشكر'][n];l[4]=ids(l[4]).concat(id).join();}});DB['السجل'].push([today(),e[0],from,r.grade+' / '+r.stage,r.dueDate]);}
+ else if(a=='saveEmp'){const e=SH[E].map((_,i)=>val('f'+i)),id=norm(e[0]);
+  if(!id||!e[2]||/[,*|]/.test(id))return say('أدخل رقم الانتساب والاسم');
+  if(DB[E].some((x,i)=>i!=edit&&norm(x[0])==id))return say('رقم الانتساب مستخدم لموظف آخر');
+  if(edit<0){DB[E].push(e);edit=DB[E].length-1;}else{const old=norm(DB[E][edit][0]),swap=x=>ids(x).map(y=>y==old?id:y).join();
+   ['الدورات','التعهدات','العقوبات'].forEach(n=>byId(n,old).forEach(r=>r[0]=e[0]));DB['السجل'].forEach(l=>{if(norm(l[1])==old)l[1]=e[0];});
+   DB['كتب الشكر'].forEach(l=>{if(l[0]!='*')l[0]=swap(l[0]);l[4]=swap(l[4]);});DB[E][edit]=e;}}
+ else if(a=='course'||a=='pledge'){const id=DB[E][edit][0],g=val('cg'),no=val('cno'),d=val('cd');
+  if(!g||!no||!d||(a=='course'&&!val('cn')))return say('أكمل حقول الدورة أو التعهد');
+  if(a=='pledge')DB['التعهدات'].push([id,g,no,d]);else{if(byId('الدورات',norm(id)).filter(c=>c[1]==g).length>=3)return say('الحد الأقصى 3 دورات لكل درجة');DB['الدورات'].push([id,g,val('cn'),no,d]);}}
+ else if(a=='letter'){const t=$('every').checked?'*':[...document.querySelectorAll('.pe:checked')].map(c=>c.value).join();
+  if(!t||!val('ln')||!val('ld'))return say('أدخل رقم الكتاب وتاريخه واختر المشمولين');DB['كتب الشكر'].push([t,val('ln'),val('ld'),val('lt')||'عادي','']);}
+ else if(a=='penalty'){const id=val('emp').split(' - ')[0];if(!id||!byId(E,norm(id)).length||!val('pt')||!val('pn')||!val('pd'))return say('أكمل حقول العقوبة');DB['العقوبات'].push([id,val('pt'),val('pn'),val('pd'),val('pm')||PEN[val('pt')],'']);sel='';}
+ else return;
+ save();draw();};
+document.oninput=ev=>{const t=ev.target;if(t.id=='q'){q=t.value;list();}
+ if(t.id=='pq')document.querySelectorAll('[data-k]').forEach(l=>l.hidden=!l.dataset.k.includes(norm(t.value)));};
+document.onchange=ev=>{const t=ev.target;
+ if(t.id=='pt')$('pm').value=PEN[t.value]??'';
+ else if(t.id.startsWith('F_')){F[t.id.slice(2)]=t.value;list();}
+ else if(t.dataset.s){const [n,i,c]=t.dataset.s.split('|');DB[n][i][c]=t.value;save();}
+ else if(t.type=='file'&&t.files[0])t.files[0].text().then(x=>{try{
+   if(t.id=='csv'){const rows=parse(x);if(norm(rows[0][0])!=SH[E][0])throw 0;DB[E]=rows.slice(1);}else{const n=JSON.parse(x);if(!Array.isArray(n[E]))throw 0;DB=fix(n);}
+   save();draw();say('تم تحميل الملف');}catch(e){say('الملف غير صحيح');}});};
+view='reports';gate();
+</script></body></html>
