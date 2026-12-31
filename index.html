@@ -98,6 +98,9 @@ SH['الدورات']=['رقم الانتساب','الدرجة','اسم الدو�
 SH['التعهدات']=['رقم الانتساب','الدرجة','رقم التعهد','تاريخ التعهد'];
 SH['العقوبات']=['رقم الانتساب','نوع العقوبة','رقم الأمر','تاريخه','أشهر التأخير','محتسبة'];
 let NOTE='';
+const dm=v=>String(v??'').replace(/\b(\d{4})-(\d\d)-(\d\d)\b/g,'$3/$2/$1');
+function iso(v){const t=String(v).trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),m=t.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);if(!m)return '';
+ const x=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),d=new Date(x+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)==x?x:'';}
 const exempt=e=>['ماجستير','دكتوراه'].includes(norm(e[6]));
 const KEY='promo-data',$=i=>document.getElementById(i),E='الموظفين';
 const h=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -129,9 +132,9 @@ const match=e=>!q||[e[0],e[1],e[2]].some(x=>norm(x).includes(norm(q)));
 const CLS={'مستحق علاوة':'s-ok','مستحق ترقية':'s-up','متوقف بسبب الدورات':'s-hold','غير مستحق':'s-no','بيانات ناقصة':'s-na','مستوفي':'s-ok','معفى':'s-ok','غير مستوفي':'s-hold'};
 const table=(head,rows)=>'<div class="w"><table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+(rows.length?rows.map(r=>{const k=r.find(c=>CLS.hasOwnProperty(c)||String(c).startsWith('<span class="badge s-'));
  const cls=k===undefined?'':CLS[k]||String(k).slice(19).split('"')[0];
- return '<tr class="'+cls+'">'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>';}).join(''):'<tr><td colspan="'+head.length+'">لا توجد بيانات</td></tr>')+'</table></div>';
+ return '<tr class="'+cls+'">'+r.map(c=>'<td>'+dm(c)+'</td>').join('')+'</tr>';}).join(''):'<tr><td colspan="'+head.length+'">لا توجد بيانات</td></tr>')+'</table></div>';
 const opts=(a,v)=>'<option value=""></option>'+a.map(o=>'<option'+(o==v?' selected':'')+'>'+h(o)+'</option>').join('');
-const inp=(label,id,type,v)=>'<label>'+label+(Array.isArray(type)?'<select id="'+id+'">'+opts(type,v)+'</select>':'<input id="'+id+'" type="'+type+'" value="'+h(v)+'">')+'</label>';
+const inp=(label,id,type,v)=>'<label>'+label+(type=='date'?'<input id="'+id+'" type="text" data-date="1" inputmode="numeric" placeholder="يوم/شهر/سنة" value="'+h(dm(v))+'">':Array.isArray(type)?'<select id="'+id+'">'+opts(type,v)+'</select>':'<input id="'+id+'" type="'+type+'" value="'+h(v)+'">')+'</label>';
 const who=e=>h(e[2])+' ('+h(e[0])+')';
 const btn=(a,v,t,c)=>'<button data-a="'+a+'" data-v="'+h(v)+'" class="'+(c||'')+'">'+t+'</button>';
 const search=()=>'<p class="np"><input id="q" size="34" placeholder="الاسم أو الرقم الوظيفي أو رقم الانتساب" value="'+h(q)+'"> '+(view=='home'?'':'<select id="flt"><option value="">كل الحالات</option>'+['ترقية','علاوة','ترقية موقوفة على الدورات','غير مستحق','ناقص'].map(o=>'<option'+(o==flt?' selected':'')+'>'+o+'</option>').join('')+'</select>')+'</p><div id="list"></div>';
@@ -169,7 +172,7 @@ function courses(e){const id=norm(e[0]),C=DB['الدورات'].map((c,i)=>({c:c,
  return '<div class="thanks"><h3>الدورات التدريبية</h3><p>الدرجة '+h(g)+': '+n+' من 3 '+(exempt(e)?'<span class="badge s-ok">معفى من الدورات</span>':n>=2||p?'<span class="badge ok">مستوفي للترقية</span>':'<span class="badge no">يلزم دورتان أو تعهد</span>')+'</p><div class="grid">'+inp('الدرجة','cg',G,g)+inp('اسم الدورة','cn','text')+inp('رقم كتاب الاستيفاء / التعهد','cno','text')+inp('تاريخ الكتاب','cd','date')+'</div><p>'+btn('course','','إضافة دورة','p')+btn('pledge','','تسجيل تعهد قانوني')+'</p>'+
  table(['الدرجة','الدورة','رقم الكتاب','التاريخ',''],C.map(x=>x.c.slice(1).map(h).concat(btn('del','الدورات|'+x.i,'حذف'))).concat(DB['التعهدات'].map((c,i)=>({c:c,i:i})).filter(x=>norm(x.c[0])==id).map(x=>[h(x.c[1]),'تعهد قانوني',h(x.c[2]),h(x.c[3]),btn('del','التعهدات|'+x.i,'حذف')])))+'</div>';}
 function fileReport(){const x=all().find(x=>x.id==sel);if(!x)return '';const e=x.e,r=x.r;
- return '<p class="np">'+btn('go','emps','رجوع')+btn('print','','طباعة','p')+'</p><div class="card"><h2>'+h(e[2])+'</h2><div class="grid">'+SH[E].map((n,i)=>'<div>'+n+': <b>'+h(e[i])+'</b></div>').join('')+'</div></div><div class="card">'+badge(r)+(r.error?'':'<p>المستحق: '+h(r.grade+' / '+r.stage)+'، العلاوة القادمة: '+(r.next||'—')+'، الترقية القادمة: '+(r.hold||r.promo||'—')+'، الراتب: '+(num(r.salary)||'أكمل السلّم')+'</p>')+'</div>'+
+ return '<p class="np">'+btn('go','emps','رجوع')+btn('print','','طباعة','p')+'</p><div class="card"><h2>'+h(e[2])+'</h2><div class="grid">'+SH[E].map((n,i)=>'<div>'+n+': <b>'+dm(h(e[i]))+'</b></div>').join('')+'</div></div><div class="card">'+badge(r)+(r.error?'':'<p>المستحق: '+h(r.grade+' / '+r.stage)+'، العلاوة القادمة: '+(dm(r.next)||'—')+'، الترقية القادمة: '+dm(r.hold||r.promo||'—')+'، الراتب: '+(num(r.salary)||'أكمل السلّم')+'</p>')+'</div>'+
  [['الدورات',1],['التعهدات',1],['العقوبات',1]].map(([n])=>'<h3>'+n+'</h3>'+table(SH[n].slice(1),byId(n,sel).map(c=>SH[n].slice(1).map((_,k)=>h(c[k+1]))))).join('')+'<h3>كتب الشكر</h3>'+table(['الرقم','التاريخ','النوع','محتسب'],mine(sel).map(l=>l.v.slice(1).map(h)))+'<h3>سجل التثبيت</h3>'+table(['التاريخ','من','إلى','الاستحقاق'],DB['السجل'].filter(l=>norm(l[1])==sel).map(l=>[l[0],l[2],l[3],l[4]].map(h)));}
 const views={reports:'📊 التقارير',emps:'👥 بيانات الموظفين',letters:'✉️ كتب الشكر',pen:'⚠️ العقوبات',set:'⚙️ الإعدادات'};
 const find=()=>'<p class="np"><input id="q" size="36" placeholder="بحث: الاسم أو الرقم الوظيفي أو الانتساب" value="'+h(q)+'"></p><div id="list"></div>';
@@ -188,7 +191,7 @@ function parse(t){const out=[[]];let s='',quoted=false;t=t.replace(/^\ufeff/,'')
   else if(c=='"')quoted=true;else if(c==','){out.at(-1).push(s);s='';}else if(c=='\n'){out.at(-1).push(s);s='';out.push([]);}else s+=c;}
  out.at(-1).push(s);return out.filter(r=>r.length>1);}
 
-const val=i=>$(i).value.trim(),say=t=>$('msg').textContent=t;
+const val=i=>$(i).dataset.date?iso($(i).value):$(i).value.trim(),say=t=>$('msg').textContent=t;
 function gate(){q='';PASS='';DB=fix({});$('nav').innerHTML='';$('v').innerHTML='<div class="card lock">جارٍ الاتصال…</div>';
  server('hasPass',has=>{FIRST=!has;$('v').innerHTML='<div class="card lock"><img class="logo big" src="'+document.querySelector('header img').src+'" alt="شعار وزارة الكهرباء"><b>نظام العلاوات والترقيات<br>فرع توزيع كهرباء الرصافة</b><h2>'+(FIRST?'أنشئ رمز المرور':'تسجيل الدخول')+'</h2><form><input id="pw" type="password" placeholder="رمز المرور" autocomplete="current-password" required>'+(FIRST?'<input id="pw2" type="password" placeholder="أعد كتابة الرمز" required>':'')+'<button type="submit" class="p">دخول</button></form></div>';$('pw').focus();},e=>say(e.message));}
 document.onsubmit=ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),p=$('pw').value;say('');
@@ -203,6 +206,7 @@ let idle;function touch(){clearTimeout(idle);idle=setTimeout(()=>{if(!PASS)retur
 document.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b.dataset.a,v=b.dataset.v;say('');
  if(a=='lock'){if(saving||dirty)return say('انتظر حتى يكتمل الحفظ');return gate();}
  if(a=='newpass'){const p=$('np1').value;return server('changePass',()=>{PASS=p;say('تم تغيير الرمز');},e=>say(e.message),PASS,p);}
+ if(['saveEmp','course','pledge','letter','penalty','thanks'].includes(a)&&[...document.querySelectorAll('[data-date]')].some(x=>x.value.trim()&&!iso(x.value)))return say('التاريخ غير صحيح: اكتبه يوم/شهر/سنة مثل 25/03/2026');
  if(a!='saveEmp')NOTE='';
  if(a=='go'){view=v;edit=-1;sel='';q='';}
  else if(a=='rep'){view='rep';sel=v;}
@@ -212,7 +216,7 @@ document.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b
  else if(a=='edit'){view='emps';edit=+v;}
  else if(a=='xlsx'){if(typeof XLSX=='undefined')return say('التصدير يحتاج اتصالاً بالإنترنت');
   const wb=XLSX.utils.book_new(),shown=rtype;
-  const keep=F.el,sel0=F.sel;(v=='*'?TYPES:[v]).forEach(n=>{rtype=n;F.el=n==shown?keep:n=='العقوبات'?'لديه عقوبة':'';F.sel=n==shown?sel0:DEF[n]||[];const r=report_(),ws=XLSX.utils.aoa_to_sheet([r.head,...r.rows]);ws['!cols']=r.head.map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,ws,n);});
+  const keep=F.el,sel0=F.sel;(v=='*'?TYPES:[v]).forEach(n=>{rtype=n;F.el=n==shown?keep:n=='العقوبات'?'لديه عقوبة':'';F.sel=n==shown?sel0:DEF[n]||[];const r=report_(),ws=XLSX.utils.aoa_to_sheet([r.head,...r.rows.map(a=>a.map(c=>typeof c=='string'?dm(c):c))]);ws['!cols']=r.head.map(()=>({wch:18}));XLSX.utils.book_append_sheet(wb,ws,n);});
   rtype=shown;F.el=keep;F.sel=sel0;wb.Workbook={Views:[{RTL:true}]};XLSX.writeFile(wb,'تقرير_'+(v=='*'?'كل_التقارير':v)+'_'+today()+'.xlsx');return;}
  else if(a=='backup'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(DB)]));l.download='backup-'+today()+'.json';l.click();return;}
  else if((a=='del'||a=='delEmp'||a=='apply')&&!b.dataset.ok){b.dataset.ok=1;b.textContent='تأكيد؟';return;}
@@ -227,7 +231,7 @@ document.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b
   if(!id||!e[2]||/[,*|]/.test(id))return say('أدخل رقم الانتساب والاسم');
   if(DB[E].some((x,i)=>i!=edit&&norm(x[0])==id))return say('رقم الانتساب مستخدم لموظف آخر');
   if(edit<0){DB[E].push(e);const r=result(e);
-   NOTE='تمت إضافة '+e[2]+(r.error?' — أكمل البيانات لحساب الترقية':' — تاريخ الترقية: '+(r.hold||r.promo||'—')+' — الحالة: '+due(r));}else{const old=norm(DB[E][edit][0]),swap=x=>ids(x).map(y=>y==old?id:y).join();
+   NOTE='تمت إضافة '+e[2]+(r.error?' — أكمل البيانات لحساب الترقية':' — تاريخ الترقية: '+dm(r.hold||r.promo||'—')+' — الحالة: '+due(r));}else{const old=norm(DB[E][edit][0]),swap=x=>ids(x).map(y=>y==old?id:y).join();
    ['الدورات','التعهدات','العقوبات'].forEach(n=>byId(n,old).forEach(r=>r[0]=e[0]));DB['السجل'].forEach(l=>{if(norm(l[1])==old)l[1]=e[0];});
    DB['كتب الشكر'].forEach(l=>{if(l[0]!='*')l[0]=swap(l[0]);l[4]=swap(l[4]);});DB[E][edit]=e;NOTE='تم حفظ التعديل';edit=DB[E].indexOf(e);}}
  else if(a=='course'||a=='pledge'){const id=DB[E][edit][0],g=val('cg'),no=val('cno'),d=val('cd');
@@ -245,7 +249,7 @@ document.onchange=ev=>{const t=ev.target;
  else if(t.id.startsWith('F_')){F[t.id.slice(2)]=t.value;list();}
  else if(t.dataset.s){const [n,i,c]=t.dataset.s.split('|');DB[n][i][c]=t.value;save();}
  else if(t.type=='file'&&t.files[0])t.files[0].text().then(x=>{try{
-   if(t.id=='csv'){const rows=parse(x);if(norm(rows[0][0])!=SH[E][0])throw 0;DB[E]=rows.slice(1);}else{const n=JSON.parse(x);if(!Array.isArray(n[E]))throw 0;DB=fix(n);}
+   if(t.id=='csv'){const rows=parse(x);if(norm(rows[0][0])!=SH[E][0])throw 0;DB[E]=rows.slice(1).map(r=>{r[8]=iso(r[8])||r[8];return r;});}else{const n=JSON.parse(x);if(!Array.isArray(n[E]))throw 0;DB=fix(n);}
    save();draw();say('تم تحميل الملف');}catch(e){say('الملف غير صحيح');}});};
 view='reports';gate();
 </script></body></html>
