@@ -75,29 +75,7 @@ function calc(e,letters,cap,pay,today,ok){
  const open=letters.filter(l=>!l.used&&l.m&&l.date);
  let hold='',count=0,dueDate='',used=[],next;
  const notes=max<0?['حدد سقف الشهادة']:[];
- if(!/^\d{4}-\d\d-\d\d$/.test(String(e[10]||''))&&g<9&&(max<0||g<max)&&st>(g<5?4:5))return {error:'المرحلة أعلى من حد الدرجة: حدد سقف الشهادة أو صحح المرحلة'};
- // عند وجود تاريخ آخر ترقية: الترقية بعد 4 أو 5 سنوات منه
- let lp=String(e[10]||'');const dated=/^\d{4}-\d\d-\d\d$/.test(lp),can=()=>g<9&&(max<0||g<max);
- if(dated&&can()){
-  if(lp>base)base=lp;
-  const due=(from,n)=>{let d=addMonths(from,n),m=0,take=[];open.forEach(l=>{if(!used.includes(l.row)&&!take.includes(l.row)&&l.date<=d){take.push(l.row);m+=l.m;d=addMonths(from,n-m);}});return {d:d<from?from:d,take:take};};
-  const g0=g;let promo='',next='';
-  while(count<60){
-   const lim=g<5?4:5,free=!can(),P=free?null:due(lp,lim*12),A=free||st<lim?due(base,12):null;
-   if(P&&!hold)promo=P.d;
-   if(P&&!hold&&(!A||P.d<=A.d)){
-    if(P.d>today){promo=P.d;next=A?A.d:P.d;break;}
-    if(!ok(G[g])){hold=P.d;continue;}
-    g++;st=1;base=lp=dueDate=P.d;count++;used=used.concat(P.take);continue;
-   }
-   if(!A)break;
-   if(A.d>today){next=A.d;break;}
-   st++;count++;base=dueDate=A.d;used=used.concat(A.take);
-  }
-  const s=pay[G[g]];
-  return {count:count,grade:G[g],stage:st,dueDate:dueDate,next:next,promo:promo,promoDate:g>g0?lp:'',used:used,hold:hold,promoted:g>g0,
-   salary:s&&s[0]!==''&&(st==1||s[1]!=='')?Number(s[0])+(st-1)*Number(s[1]||0):'',notes:notes};
- }
+ if(g<9&&(max<0||g<max)&&st>(g<5?4:5))return {error:'المرحلة أعلى من حد الدرجة: حدد سقف الشهادة أو صحح المرحلة'};
  while(count<60){
   let d=addMonths(base,12),months=0,take=[];
   open.forEach(l=>{if(!used.includes(l.row)&&!take.includes(l.row)&&l.date<=d){take.push(l.row);months+=l.m;d=addMonths(base,12-months);}});
@@ -182,8 +160,8 @@ function report_(){let head,rows=[];const el=q?'':F.el,who3=e=>[e[0],e[1],e[2]];
  else if(rtype=='العقوبات'){head=HP.concat(SH['العقوبات'].slice(1),'الحالة');
   R.forEach(({e,id,r})=>{const P=byId('العقوبات',id),st=P.length?'لديه عقوبة':'بلا عقوبة';if(el&&el!=st)return;
    (P.length?P:[[]]).forEach(p=>rows.push(who3(e).concat(p[1]||'لا توجد',p[2]||'',p[3]||'',p[4]||'',p[1]?(p[5]?'نعم':'لا'):'',due(r))));});}
- else{const full=rtype=='الشامل';head=HP.concat(full?['موقع العمل','العنوان','الشهادة','عدد الدورات','عدد العقوبات']:[],'الحالي','المستحق','الحالة','تاريخ الاستحقاق','العلاوة القادمة','الترقية القادمة','الراتب');
-  rows=R.filter(x=>q||!full||(!F.g||norm(x.e[4])==F.g)&&(!F.loc||x.e[3]==F.loc)).map(({e,id,r})=>who3(e).concat(full?[e[3],e[7],e[6],byId('الدورات',id).length,byId('العقوبات',id).length]:[],e[4]+' / '+e[5],r.error?'':r.grade+' / '+r.stage,due(r),r.hold||r.dueDate||'',r.next||'',nextUp(r),r.salary===''?'':r.salary??''));}
+ else{const full=rtype=='الشامل';head=HP.concat(full?['موقع العمل','العنوان','الشهادة','عدد الدورات','عدد العقوبات','تاريخ آخر علاوة']:[],'الحالي','المستحق','الحالة','تاريخ الاستحقاق','العلاوة القادمة','الترقية القادمة','الراتب');
+  rows=R.filter(x=>q||!full||(!F.g||norm(x.e[4])==F.g)&&(!F.loc||x.e[3]==F.loc)).map(({e,id,r})=>who3(e).concat(full?[e[3],e[7],e[6],byId('الدورات',id).length,byId('العقوبات',id).length,e[8]||'']:[],e[4]+' / '+e[5],r.error?r.error:r.grade+' / '+r.stage,due(r),r.hold||r.dueDate||'',r.next||'',nextUp(r),r.salary===''?'':r.salary??''));}
  return {head:head,rows:rows.filter(r=>!q||r.slice(0,3).some(x=>norm(x).includes(norm(q))))};}
 function list(){const box=$('list');
  if(view=='emps')box.innerHTML=table(HP.concat('الدرجة / المرحلة','الحالة',''),all().filter(x=>match(x.e)).map(x=>[h(x.e[0]),h(x.e[1]),h(x.e[2]),h(x.e[4]+' / '+x.e[5]),badge(x.r),btn('edit',x.i,'تعديل')+btn('rep',x.id,'التقرير')+(x.r.count?btn('apply',x.i,'تثبيت','p'):'')+btn('delEmp',x.i,'حذف')]));
@@ -199,13 +177,13 @@ function courses(e){const id=norm(e[0]),C=DB['الدورات'].map((c,i)=>({c:c,
  return '<div class="thanks"><h3>الدورات التدريبية</h3><p>الدرجة '+h(g)+': '+n+' من 3 '+(exempt(e)?'<span class="badge s-ok">معفى من الدورات</span>':n>=2||p?'<span class="badge ok">مستوفي للترقية</span>':'<span class="badge no">يلزم دورتان أو تعهد</span>')+'</p><div class="grid">'+inp('الدرجة','cg',G,g)+inp('اسم الدورة','cn','text')+inp('رقم كتاب الاستيفاء / التعهد','cno','text')+inp('تاريخ الكتاب','cd','date')+'</div><p>'+btn('course','','إضافة دورة','p')+btn('pledge','','تسجيل تعهد قانوني')+'</p>'+
  table(['الدرجة','الدورة','رقم الكتاب','التاريخ',''],C.map(x=>x.c.slice(1).map(h).concat(btn('del','الدورات|'+x.i,'حذف'))).concat(DB['التعهدات'].map((c,i)=>({c:c,i:i})).filter(x=>norm(x.c[0])==id).map(x=>[h(x.c[1]),'تعهد قانوني',h(x.c[2]),h(x.c[3]),btn('del','التعهدات|'+x.i,'حذف')])))+'</div>';}
 function fileReport(){const x=all().find(x=>x.id==sel);if(!x)return '';const e=x.e,r=x.r;
- return '<p class="np">'+btn('go','emps','رجوع')+btn('print','','طباعة','p')+'</p><div class="card"><h2>'+h(e[2])+'</h2><div class="grid">'+SH[E].map((n,i)=>'<div>'+n+': <b>'+dm(h(e[i]))+'</b></div>').join('')+'</div></div><div class="card">'+badge(r)+(r.error?'':'<p>المستحق: '+h(r.grade+' / '+r.stage)+'، العلاوة القادمة: '+(dm(r.next)||'—')+'، الترقية القادمة: '+(nextUp(r)||'—')+'، الراتب: '+(num(r.salary)||'أكمل السلّم')+'</p>')+'</div>'+
+ return '<p class="np">'+btn('go','emps','رجوع')+btn('print','','طباعة','p')+'</p><div class="card"><h2>'+h(e[2])+'</h2><div class="grid">'+SH[E].map((n,i)=>i==10?'':'<div>'+n+': <b>'+dm(h(e[i]))+'</b></div>').join('')+'</div></div><div class="card">'+badge(r)+(r.error?'':'<p>المستحق: '+h(r.grade+' / '+r.stage)+'، العلاوة القادمة: '+(dm(r.next)||'—')+'، الترقية القادمة: '+(nextUp(r)||'—')+'، الراتب: '+(num(r.salary)||'أكمل السلّم')+'</p>')+'</div>'+
  [['الدورات',1],['التعهدات',1],['العقوبات',1]].map(([n])=>'<h3>'+n+'</h3>'+table(SH[n].slice(1),byId(n,sel).map(c=>SH[n].slice(1).map((_,k)=>h(c[k+1]))))).join('')+'<h3>كتب الشكر</h3>'+table(['الرقم','التاريخ','النوع','محتسب'],mine(sel).map(l=>l.v.slice(1).map(h)))+'<h3>سجل التثبيت</h3>'+table(['التاريخ','من','إلى','الاستحقاق'],DB['السجل'].filter(l=>norm(l[1])==sel).map(l=>[l[0],l[2],l[3],l[4]].map(h)));}
 const views={reports:'📊 التقارير',emps:'👥 بيانات الموظفين',courses:'🎓 الدورات التدريبية',letters:'✉️ كتب الشكر',pen:'⚠️ العقوبات',set:'⚙️ الإعدادات'};
 const find=()=>'<p class="np"><input id="q" size="36" placeholder="بحث: الاسم أو الرقم الوظيفي أو الانتساب" value="'+h(q)+'"></p><div id="list"></div>';
 const picks=()=>'<input id="pq" placeholder="ابحث عن موظف لاختياره"><div class="pick">'+DB[E].map(e=>'<label data-k="'+h(norm(e[0]+' '+e[1]+' '+e[2]))+'"><input type="checkbox" class="pe" value="'+h(norm(e[0]))+'"> '+who(e)+'</label>').join('')+'</div>';
 function draw(){$('nav').innerHTML=Object.entries(views).map(([k,t])=>btn('go',k,t,k==view?'on':'')).join('')+btn('lock','','🔒 قفل');let s='';
- if(view=='emps'){const e=DB[E][edit]||[];s='<div class="card"><h2>'+(edit<0?'إضافة موظف':'تعديل بيانات موظف')+'</h2><div class="grid">'+SH[E].map((n,i)=>inp(n,'f'+i,i==4?G:i==6?DB['الشهادات'].map(c=>c[0]):i==8||i==10?'date':i==5||i==9?'number':'text',e[i])).join('')+'</div><p>'+btn('saveEmp','','حفظ','p')+btn('go','emps','موظف جديد')+'</p>'+(NOTE?'<p role="status"><b>'+h(NOTE)+'</b></p>':'')+'</div>'+find();}
+ if(view=='emps'){const e=DB[E][edit]||[];s='<div class="card"><h2>'+(edit<0?'إضافة موظف':'تعديل بيانات موظف')+'</h2><div class="grid">'+SH[E].map((n,i)=>i==10?'<input type="hidden" id="f10" value="'+h(e[i])+'">':inp(n,'f'+i,i==4?G:i==6?DB['الشهادات'].map(c=>c[0]):i==8||i==10?'date':i==5||i==9?'number':'text',e[i])).join('')+'</div><p>'+btn('saveEmp','','حفظ','p')+btn('go','emps','موظف جديد')+'</p>'+(NOTE?'<p role="status"><b>'+h(NOTE)+'</b></p>':'')+'</div>'+find();}
  if(view=='courses')s='<div class="card"><h2>إدخال دورة أو تعهد</h2><div class="grid">'+picker()+inp('الدرجة','cg',G)+inp('اسم الدورة','cn','text')+inp('رقم كتاب الاستيفاء / التعهد','cno','text')+inp('تاريخ الكتاب','cd','date')+'</div><p>'+btn('course','','إضافة دورة','p')+btn('pledge','','تسجيل تعهد قانوني')+'</p><small>دورتان لكل درجة للترقية (الحد الأقصى 3). الماجستير والدكتوراه معفيان.</small></div>'+find();
  if(view=='letters')s='<div class="card"><h2>إدخال كتاب شكر</h2><div class="grid">'+inp('رقم الكتاب','ln','text')+inp('تاريخ الكتاب','ld','date')+inp('النوع','lt',['عادي','رئيس الوزراء'],'عادي')+'</div><p><label><input type="checkbox" id="every"> كتاب عام لكل الموظفين</label></p>'+picks()+'<p>'+btn('letter','','إضافة الكتاب','p')+'</p></div>'+find();
  if(view=='pen')s='<div class="card"><h2>إدخال عقوبة</h2><div class="grid">'+picker()+inp('نوع العقوبة','pt',Object.keys(PEN))+inp('رقم الأمر','pn','text')+inp('تاريخه','pd','date')+inp('أشهر التأخير','pm','number')+'</div><p>'+btn('penalty','','إضافة العقوبة','p')+'</p></div>'+find();
