@@ -75,7 +75,29 @@ function calc(e,letters,cap,pay,today,ok){
  const open=letters.filter(l=>!l.used&&l.m&&l.date);
  let hold='',count=0,dueDate='',used=[],next;
  const notes=max<0?['حدد سقف الشهادة']:[];
- if(g<9&&(max<0||g<max)&&st>(g<5?4:5))return {error:'المرحلة أعلى من حد الدرجة: حدد سقف الشهادة أو صحح المرحلة'};
+ if(!/^\d{4}-\d\d-\d\d$/.test(String(e[10]||''))&&g<9&&(max<0||g<max)&&st>(g<5?4:5))return {error:'المرحلة أعلى من حد الدرجة: حدد سقف الشهادة أو صحح المرحلة'};
+ // عند وجود تاريخ آخر ترقية: الترقية بعد 4 أو 5 سنوات منه
+ let lp=String(e[10]||'');const dated=/^\d{4}-\d\d-\d\d$/.test(lp),can=()=>g<9&&(max<0||g<max);
+ if(dated&&can()){
+  if(lp>base)base=lp;
+  const due=(from,n)=>{let d=addMonths(from,n),m=0,take=[];open.forEach(l=>{if(!used.includes(l.row)&&!take.includes(l.row)&&l.date<=d){take.push(l.row);m+=l.m;d=addMonths(from,n-m);}});return {d:d<from?from:d,take:take};};
+  const g0=g;let promo='',next='';
+  while(count<60){
+   const lim=g<5?4:5,free=!can(),P=free?null:due(lp,lim*12),A=free||st<lim?due(base,12):null;
+   if(P&&!hold)promo=P.d;
+   if(P&&!hold&&(!A||P.d<=A.d)){
+    if(P.d>today){promo=P.d;next=A?A.d:P.d;break;}
+    if(!ok(G[g])){hold=P.d;continue;}
+    g++;st=1;base=lp=dueDate=P.d;count++;used=used.concat(P.take);continue;
+   }
+   if(!A)break;
+   if(A.d>today){next=A.d;break;}
+   st++;count++;base=dueDate=A.d;used=used.concat(A.take);
+  }
+  const s=pay[G[g]];
+  return {count:count,grade:G[g],stage:st,dueDate:dueDate,next:next,promo:promo,promoDate:g>g0?lp:'',used:used,hold:hold,promoted:g>g0,
+   salary:s&&s[0]!==''&&(st==1||s[1]!=='')?Number(s[0])+(st-1)*Number(s[1]||0):'',notes:notes};
+ }
  while(count<60){
   let d=addMonths(base,12),months=0,take=[];
   open.forEach(l=>{if(!used.includes(l.row)&&!take.includes(l.row)&&l.date<=d){take.push(l.row);months+=l.m;d=addMonths(base,12-months);}});
@@ -103,6 +125,7 @@ function iso(v){const t=String(v).trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1
  const x=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'),d=new Date(x+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)==x?x:'';}
 // تاريخ الترقية مع الدرجة التي سيصل إليها
 const nextUp=r=>{const d=r.hold||r.promo;return d?dm(d)+' ← '+G[G.indexOf(r.grade)+1]+' / 1':'';};
+SH['الموظفين'].push('تاريخ آخر ترقية');
 const exempt=e=>['ماجستير','دكتوراه'].includes(norm(e[6]));
 const KEY='promo-data',$=i=>document.getElementById(i),E='الموظفين';
 const h=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -113,7 +136,7 @@ function fix(d){for(const n in SH)if(!d[n])d[n]=[];
  d['كتب الشكر'].forEach(l=>{if(l[4]=='نعم')l[4]=l[0];});return d;}
 // الحفظ في Google Sheets
 let PASS='',VER=0,saving=false,dirty=false,FIRST=false;
-const API='https://script.google.com/macros/s/AKfycbxAAFcWDJ2pccVsdoUlu9hQj3IBPP_htOiZ4A61iFkjoXGqtN9btqhrqGOpXJZlLsIF/exec';
+const API='https://script.google.com/macros/s/AKfycbySYky9Za0Jv8QkQAf92B2zyyA-Dsjoayqkt_t9rsELaAdOacC3631ZS9QhUGqyjpSM/exec';
 const server=(fn,ok,fail,...args)=>fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args})}).then(r=>r.json())
  .then(r=>r.error?fail(new Error(r.error)):ok(r.ok),()=>fail(new Error('تعذر الاتصال بقاعدة البيانات')));
 function save(){dirty=true;if(!saving)push();}
@@ -182,7 +205,7 @@ const views={reports:'📊 التقارير',emps:'👥 بيانات الموظ�
 const find=()=>'<p class="np"><input id="q" size="36" placeholder="بحث: الاسم أو الرقم الوظيفي أو الانتساب" value="'+h(q)+'"></p><div id="list"></div>';
 const picks=()=>'<input id="pq" placeholder="ابحث عن موظف لاختياره"><div class="pick">'+DB[E].map(e=>'<label data-k="'+h(norm(e[0]+' '+e[1]+' '+e[2]))+'"><input type="checkbox" class="pe" value="'+h(norm(e[0]))+'"> '+who(e)+'</label>').join('')+'</div>';
 function draw(){$('nav').innerHTML=Object.entries(views).map(([k,t])=>btn('go',k,t,k==view?'on':'')).join('')+btn('lock','','🔒 قفل');let s='';
- if(view=='emps'){const e=DB[E][edit]||[];s='<div class="card"><h2>'+(edit<0?'إضافة موظف':'تعديل بيانات موظف')+'</h2><div class="grid">'+SH[E].map((n,i)=>inp(n,'f'+i,i==4?G:i==6?DB['الشهادات'].map(c=>c[0]):i==8?'date':i==5||i==9?'number':'text',e[i])).join('')+'</div><p>'+btn('saveEmp','','حفظ','p')+btn('go','emps','موظف جديد')+'</p>'+(NOTE?'<p role="status"><b>'+h(NOTE)+'</b></p>':'')+'</div>'+find();}
+ if(view=='emps'){const e=DB[E][edit]||[];s='<div class="card"><h2>'+(edit<0?'إضافة موظف':'تعديل بيانات موظف')+'</h2><div class="grid">'+SH[E].map((n,i)=>inp(n,'f'+i,i==4?G:i==6?DB['الشهادات'].map(c=>c[0]):i==8||i==10?'date':i==5||i==9?'number':'text',e[i])).join('')+'</div><p>'+btn('saveEmp','','حفظ','p')+btn('go','emps','موظف جديد')+'</p>'+(NOTE?'<p role="status"><b>'+h(NOTE)+'</b></p>':'')+'</div>'+find();}
  if(view=='courses')s='<div class="card"><h2>إدخال دورة أو تعهد</h2><div class="grid">'+picker()+inp('الدرجة','cg',G)+inp('اسم الدورة','cn','text')+inp('رقم كتاب الاستيفاء / التعهد','cno','text')+inp('تاريخ الكتاب','cd','date')+'</div><p>'+btn('course','','إضافة دورة','p')+btn('pledge','','تسجيل تعهد قانوني')+'</p><small>دورتان لكل درجة للترقية (الحد الأقصى 3). الماجستير والدكتوراه معفيان.</small></div>'+find();
  if(view=='letters')s='<div class="card"><h2>إدخال كتاب شكر</h2><div class="grid">'+inp('رقم الكتاب','ln','text')+inp('تاريخ الكتاب','ld','date')+inp('النوع','lt',['عادي','رئيس الوزراء'],'عادي')+'</div><p><label><input type="checkbox" id="every"> كتاب عام لكل الموظفين</label></p>'+picks()+'<p>'+btn('letter','','إضافة الكتاب','p')+'</p></div>'+find();
  if(view=='pen')s='<div class="card"><h2>إدخال عقوبة</h2><div class="grid">'+picker()+inp('نوع العقوبة','pt',Object.keys(PEN))+inp('رقم الأمر','pn','text')+inp('تاريخه','pd','date')+inp('أشهر التأخير','pm','number')+'</div><p>'+btn('penalty','','إضافة العقوبة','p')+'</p></div>'+find();
@@ -201,7 +224,7 @@ function gate(){q='';PASS='';DB=fix({});$('nav').innerHTML='';$('v').innerHTML='
  server('hasPass',has=>{FIRST=!has;$('v').innerHTML='<div class="card lock"><img class="logo big" src="'+document.querySelector('header img').src+'" alt="شعار وزارة الكهرباء"><b>نظام العلاوات والترقيات<br>فرع توزيع كهرباء الرصافة</b><h2>'+(FIRST?'أنشئ رمز المرور':'تسجيل الدخول')+'</h2><form><input id="pw" type="password" placeholder="رمز المرور" autocomplete="current-password" required>'+(FIRST?'<input id="pw2" type="password" placeholder="أعد كتابة الرمز" required>':'')+'<button type="submit" class="p">دخول</button></form></div>';$('pw').focus();},e=>say(e.message));}
 document.onsubmit=ev=>{ev.preventDefault();const b=ev.target.querySelector('button'),p=$('pw').value;say('');
  if(b.disabled)return;if(FIRST&&p!=$('pw2').value)return say('الرمزان غير متطابقين');b.disabled=true;b.textContent='جارٍ الدخول…';
- server('login',r=>{PASS=p;VER=r.version;TODAY=r.today;DB=fix(r.data);view='reports';say('');draw();touch();},e=>{b.disabled=false;b.textContent='دخول';say(e.message);$('pw').select();},p);};
+ server('login',r=>{PASS=p;VER=r.version;TODAY=r.today;DB=fix(r.data);view='reports';say('');draw();if(DB['الموظفين'][0]&&DB['الموظفين'][0].length<11)say('حدّث Code.gs في Google، وإلا لن يُحفظ تاريخ آخر ترقية');touch();},e=>{b.disabled=false;b.textContent='دخول';say(e.message);$('pw').select();},p);};
 // Enter داخل أي نموذج إدخال ينفذ زره الرئيسي
 document.onkeydown=ev=>{if(ev.key!='Enter'||ev.target.tagName!='INPUT'||['pw','pw2','q','pq'].includes(ev.target.id))return;
  const b=ev.target.closest('.thanks,.card')?.querySelector('button.p');if(b){ev.preventDefault();b.click();}};
@@ -230,7 +253,7 @@ document.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const a=b
   ['الدورات','التعهدات','العقوبات'].forEach(n=>DB[n]=DB[n].filter(r=>norm(r[0])!=id));
   DB['كتب الشكر'].forEach(l=>{if(l[0]!='*')l[0]=drop(l[0]);l[4]=drop(l[4]);});DB['كتب الشكر']=DB['كتب الشكر'].filter(l=>l[0]);DB[E].splice(+v,1);edit=-1;}
  else if(a=='apply'){const e=DB[E][+v],r=result(e),id=norm(e[0]),from=e[4]+' / '+e[5];
-  e[4]=r.grade;e[5]=r.stage;e[8]=r.dueDate;if(r.salary!=='')e[9]=r.salary;
+  e[4]=r.grade;e[5]=r.stage;e[8]=r.dueDate;if(r.promoted)e[10]=r.dueDate&&(r.promoDate||r.dueDate);if(r.salary!=='')e[9]=r.salary;
   r.used.forEach(n=>{if(String(n)[0]=='p')byId('العقوبات',id).forEach(p=>{if(p[3]<=r.dueDate)p[5]='نعم';});else{const l=DB['كتب الشكر'][n];l[4]=ids(l[4]).concat(id).join();}});DB['السجل'].push([today(),e[0],from,r.grade+' / '+r.stage,r.dueDate]);}
  else if(a=='saveEmp'){const e=SH[E].map((_,i)=>val('f'+i)),id=norm(e[0]);
   if(!id||!e[2]||/[,*|]/.test(id))return say('أدخل رقم الانتساب والاسم');
@@ -256,7 +279,7 @@ document.onchange=ev=>{const t=ev.target;
  else if(t.id.startsWith('F_')){F[t.id.slice(2)]=t.value;list();}
  else if(t.dataset.s){const [n,i,c]=t.dataset.s.split('|');DB[n][i][c]=t.value;save();}
  else if(t.type=='file'&&t.files[0])t.files[0].text().then(x=>{try{
-   if(t.id=='csv'){const rows=parse(x);if(norm(rows[0][0])!=SH[E][0])throw 0;DB[E]=rows.slice(1).map(r=>{r[8]=iso(r[8])||r[8];return r;});}else{const n=JSON.parse(x);if(!Array.isArray(n[E]))throw 0;DB=fix(n);}
+   if(t.id=='csv'){const rows=parse(x);if(norm(rows[0][0])!=SH[E][0])throw 0;DB[E]=rows.slice(1).map(r=>{r[8]=iso(r[8])||r[8];r[10]=iso(r[10])||r[10]||'';return r;});}else{const n=JSON.parse(x);if(!Array.isArray(n[E]))throw 0;DB=fix(n);}
    save();draw();say('تم تحميل الملف');}catch(e){say('الملف غير صحيح');}});};
 view='reports';gate();
 </script></body></html>
